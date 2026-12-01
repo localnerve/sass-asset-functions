@@ -11,6 +11,7 @@ A Sass compiler plugin that exposes asset-management functions to Sass via the `
 - Package: `@localnerve/sass-asset-functions`
 - ESM-first (`"type": "module"`), with a Babel-transpiled CJS build under `cjs/`.
 - Node >= 20. Depends on `sass`, `immutable`, `mime-types`, `@localnerve/image-size`.
+- Package tests require Node >= 22 for the development dependency `tar`.
 
 ## Commands
 

@@ -8,7 +8,7 @@ const { spawn, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { globSync } = require('glob');
-const tar = require('tar');
+const { extractSync } = require('tar');
 const thisDirname = __dirname;
 const localNodeModulesPath = path.join(thisDirname, 'node_modules');
 
@@ -69,15 +69,22 @@ function transpile () {
 
 /**
  * Run `npm pack`
- * @returns Promise that resolves on success, rejects with msg on error
+ * @returns Promise that resolves to the packed filename, rejects on error
  */
 function pack () {
   console.log('--- package ---');
   return new Promise((resolve, reject) => {
-    const pack = spawn('npm', ['pack']);
+    const pack = spawn('npm', ['pack', '--json'], {
+      stdio: ['ignore', 'pipe', 'inherit']
+    });
+    let output = '';
+    pack.stdout.setEncoding('utf8');
+    pack.stdout.on('data', chunk => {
+      output += chunk;
+    });
     pack.on('close', packCode => {
       if (packCode === 0) {
-        resolve();
+        resolve(output);
       } else {
         reject(`npm pack failed: ${packCode}`);
       }
@@ -85,6 +92,12 @@ function pack () {
     pack.on('error', err => {
       reject(err);
     })
+  }).then(output => {
+    const [packed] = JSON.parse(output);
+    if (!packed || typeof packed.filename !== 'string' || !packed.filename) {
+      throw new Error('npm pack did not return a package filename');
+    }
+    return packed.filename;
   });
 }
 
@@ -149,21 +162,17 @@ function verifyShippedDocs () {
 /**
  * Extract the npm packed tar to local node_modules.
  */
-function extractTarPackage () {
+function extractTarPackage (tarFileName) {
   console.log('--- extract ---');
-
-  const tarGlob = 'localnerve-sass-asset-functions*';
-  const tarFileName = globSync(tarGlob)[0];
 
   // clean any existing local node_modules
   fs.rmSync(localNodeModulesPath, { force: true, recursive: true });
   fs.mkdirSync(localNodeModulesPath, { recursive: true });
   
   // unpack it to local `node_modules`
-  tar.x({
-    C: localNodeModulesPath,
-    file: tarFileName,
-    sync: true
+  extractSync({
+    cwd: localNodeModulesPath,
+    file: tarFileName
   });
 
   // remove old tar file
