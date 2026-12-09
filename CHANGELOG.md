@@ -1,5 +1,8 @@
 # Sass Asset Functions Change Log
 
+# 7.24.0
+  * sass 1.109.0
+
 # 7.23.0
   * devdeps updates, tests require node 22 or later
 
