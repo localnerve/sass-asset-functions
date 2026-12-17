@@ -1,5 +1,8 @@
 # Sass Asset Functions Change Log
 
+# 8.0.2
+  * fix so banner image not on disk in published package
+
 # 8.0.1
   * added banner image
 
