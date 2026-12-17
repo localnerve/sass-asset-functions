@@ -7,7 +7,7 @@
 [![Coverage Status](https://coveralls.io/repos/github/localnerve/sass-asset-functions/badge.svg?branch=master)](https://coveralls.io/github/localnerve/sass-asset-functions?branch=master)
 
 <!-- Absolute blob URL with ?raw=true so the banner renders outside GitHub too (npmjs.com, registry README viewers); relative paths only resolve on github.com. -->
-<img src="https://github.com/localnerve/sass-asset-functions/blob/master/docs/images/sass-asset-functions.jpg?raw=true" alt="sass asset functions">
+<img src="https://github.com/localnerve/sass-asset-functions/blob/master/docs/images/sass-asset-functions.webp?raw=true" alt="sass asset functions">
 
 ## Overview
 
