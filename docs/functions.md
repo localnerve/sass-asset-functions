@@ -1,6 +1,6 @@
 # Sass functions
 
-All seven functions are registered in every API mode (legacy, modern sync, modern async). Paths are resolved per [options.md](options.md): the **http path** is what appears in your CSS; the **real path** is where files live at build time.
+All seven functions are registered in every API mode (modern sync and modern async — see [api-modes.md](api-modes.md)). Paths are resolved per [options.md](options.md): the **http path** is what appears in your CSS; the **real path** is where files live at build time.
 
 ## `image-url($filename: null, $only_path: false)` → String
 
@@ -77,4 +77,4 @@ $all:  lookup('hero-image-names');          // the whole subtree at that key
 
 If the chain does not resolve to data you supplied, the result is `null`. JavaScript-to-Sass type mapping is documented in [data-and-lookup.md](data-and-lookup.md). This is the function that lets image-processing and templating steps drive CSS/HTML generation — see that document for the full picture.
 
-> **Reading map values:** Sass has no `$map['key']` index operator — it is an error in *all* positions (selectors, declarations, interpolation) on current dart-sass. Use `map.get($m, 'key')` (modern) or `map-get($m, 'key')` (legacy, deprecated). This applies to any map, including records looked up from the `data` option.
+> **Reading map values:** Sass has no `$map['key']` index operator — it is an error in *all* positions (selectors, declarations, interpolation) on current dart-sass. Use `map.get($m, 'key')`; the global built-in `map-get($m, 'key')` still works on sass 2.x but is deprecated and slated for removal in dart-sass 3.0. This applies to any map, including records looked up from the `data` option.

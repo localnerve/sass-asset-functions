@@ -10,29 +10,11 @@ const util = require('node:util');
 const sass = require('sass');
 const constants = require('./constants');
 
-function testInlineLegacy (saf) {
+function testLegacyOptionThrows (saf) {
   try {
-    const res = saf({ legacyAPI: true });
-    const vals = Object.values(res);
-    const inlineImage = vals[1];
-  
-    const fixture = fs.readFileSync(`./${constants.fixtureLegacyInlineBasename}`);
-
-    inlineImage({
-      getValue: () => `./${constants.fixturePngBasename}`
-    }, {
-      getValue: () => null
-    }, data => {
-      const result = util.inspect(data);
-      assert.equal(result, fixture,
-        `Expected ${
-          constants.fixturePngBasename
-        } to equal ${
-          constants.fixtureLegacyInlineBasename
-        }`
-      );
-      console.log('OK');
-    });
+    assert.throws(() => saf({ legacyAPI: true }), /sass-asset-functions@7/);
+    assert.throws(() => saf({ legacyAPI: false }), /sass-asset-functions@7/);
+    console.log('OK');
   }
   catch(e) {
     console.error(e);
@@ -101,7 +83,7 @@ function testInlineModernAsync (saf) {
 }
 
 module.exports = {
-  testInlineLegacy,
+  testLegacyOptionThrows,
   testInlineModernSync,
   testInlineModernAsync
 };

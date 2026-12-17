@@ -2,14 +2,14 @@
 
 A Sass compiler plugin that exposes asset-management functions to Sass via the `functions` option of the Sass JavaScript API. Stylesheets reference images and fonts by logical name; physical paths, cache-busting queries, asset hosts, and build-time metadata stay in your build configuration instead of your source code.
 
-This is a Sass compiler plugin built on the [functions](https://sass-lang.com/documentation/js-api/interfaces/options/#functions) option of the Sass JavaScript API. It supports the legacy (`render`) and modern (`compile`, `compileAsync`) APIs.
+This is a Sass compiler plugin built on the [functions](https://sass-lang.com/documentation/js-api/interfaces/options/#functions) option of the Sass JavaScript API. As of 8.0.0 it requires sass@2+ and supports the modern (`compile`, `compileAsync`) APIs; the legacy (`render`) API was removed in sass@2 — supplying the old `legacyAPI` option throws, with guidance to use [sass-asset-functions@7](https://www.npmjs.com/package/@localnerve/sass-asset-functions/v/7.24.1) if you still need it (maintained against sass 1.x for a period).
 
 ## Documentation map
 
 | Document | Contents |
 | --- | --- |
 | [installation.md](installation.md) | Installing, wiring into ESM and CJS projects, Node requirements |
-| [api-modes.md](api-modes.md) | Legacy vs modern sync/async APIs; when `async: true` is required; using a non-dart-sass compiler |
+| [api-modes.md](api-modes.md) | Sync vs async APIs and the removed legacy API; when `async: true` is required; using a non-dart-sass compiler |
 | [functions.md](functions.md) | All Sass functions: signatures, parameters, return types |
 | [options.md](options.md) | Full options reference (paths, API selection, callbacks, data) |
 | [asset-cache-buster.md](asset-cache-buster.md) | Cache-busting contract: string vs object returns, async example |

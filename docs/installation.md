@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- Node.js >= 20
-- The [Sass JavaScript API](https://sass-lang.com/documentation/js-api) (dart-sass is the default compiler; see [api-modes.md](api-modes.md) for alternatives)
+- Node.js >= 22
+- sass@2+ — version 8 of this package targets the modern Sass JavaScript API only; dart-sass removed the legacy `render` API in 2.0.0 (see [api-modes.md](api-modes.md) for alternatives and migration guidance)
 
 ## Install
 
@@ -24,8 +24,10 @@ The default export is a factory: `sassFunctions(options)` returns the `functions
 
 ### ESM
 
+Note that sass@2 no longer provides a default export in ESM — use a namespace import:
+
 ```js
-import sass from 'sass';
+import * as sass from 'sass';
 import assetFunctions from '@localnerve/sass-asset-functions';
 
 const result = sass.compile(scssFilename, {

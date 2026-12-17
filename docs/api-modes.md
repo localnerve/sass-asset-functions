@@ -1,14 +1,13 @@
 # API modes
 
-`sassFunctions(options)` selects one of three adapters based on the `legacyAPI` and `async` options:
+`sassFunctions(options)` selects one of two adapters based on the `async` option:
 
-| `legacyAPI` | `async` | Adapter | Sass entry point | Callback behavior |
-| --- | --- | --- | --- | --- |
-| truthy | *(ignored)* | legacy | `sass.render()` | synchronous, via `done(...)` |
-| falsy | falsy | modern sync | `sass.compile()` | synchronous, return value |
-| falsy | truthy | modern async | `sass.compileAsync()` | callbacks may be asynchronous |
+| `async` | Adapter | Sass entry point | Callback behavior |
+| --- | --- | --- | --- |
+| falsy | modern sync | `sass.compile()` | synchronous, return value |
+| truthy | modern async | `sass.compileAsync()` | callbacks may be asynchronous |
 
-All three adapters register the **same seven Sass signatures** — you can write stylesheets identically regardless of mode:
+Both adapters register the **same seven Sass signatures** — you can write stylesheets identically regardless of mode:
 
 ```
 image-url($filename, $only_path: false)
@@ -55,22 +54,22 @@ const result = await sass.compileAsync(scssFilename, {
 
 **Warning:** forgetting `async: true` with an asynchronous callback does not throw — it produces broken output silently (the sync adapter returns before the callback has completed). Always pair async callbacks with `async: true`.
 
-### Legacy API
+### Legacy API — removed in 8.0.0
 
-For compilers or build tooling that still use `sass.render`:
+Version 8 drops support for the legacy Sass JS API (`sass.render`), which sass@2 itself no longer provides. Supplying the old option is now an explicit error:
 
 ```js
-sass.render({
-  file: scssFilename,
-  functions: assetFunctions({ legacyAPI: true })
-}, (err, result) => { /* ... */ });
+assetFunctions({ legacyAPI: true }) // throws
+// Error: @localnerve/sass-asset-functions@8 dropped the legacy Sass JS API support (sass.render was removed in sass@2).
+// Remove the `legacyAPI` option and use the modern `compile()`/`compileAsync()` APIs. If you still need the legacy API,
+// use @localnerve/sass-asset-functions@7, which is maintained against sass 1.x.
 ```
 
-The legacy adapter uses the old `sass.types.*` value objects and the callback (`done`) calling convention; from Sass's perspective the functions behave identically.
+If your build tooling still requires `sass.render`, stay on (or pin) **sass-asset-functions@7**, which will be maintained for a period against sass 1.x. See the [2.0.0 release notes](https://github.com/sass/dart-sass/releases/tag/2.0.0) and the legacy-js-api migration guide at <https://sass-lang.com/d/legacy-js-api>.
 
 ## Using a non-dart-sass compiler
 
-Pass the compiler module via the `sass` option — it is used for constructing return values (it must expose `types`, or the modern type constructors):
+Pass the compiler module via the `sass` option — it is used for constructing return values (it must expose the modern type constructors, e.g. `SassString`, `SassNumber`, `SassList`, `SassMap`):
 
 ```js
 const mySass = require('some-sass-compiler');
@@ -80,4 +79,4 @@ const result = sass.compile(scssFilename, {
 });
 ```
 
-Node-Sass integration is **no longer tested** as of version 7.0.0.
+Node-Sass integration is **no longer supported**: node-sass used the legacy `render` API, which was dropped in this release (and in sass@2). See the note above about staying on version 7 if you still need it.

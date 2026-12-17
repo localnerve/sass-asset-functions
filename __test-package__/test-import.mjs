@@ -1,10 +1,10 @@
 import saf from 'package';
 import {
-  testInlineLegacy,
+  testLegacyOptionThrows,
   testInlineModernSync,
   testInlineModernAsync
 } from './functions.js';
 
-testInlineLegacy(saf);
+testLegacyOptionThrows(saf);
 testInlineModernSync(saf);
 testInlineModernAsync(saf);

@@ -4,8 +4,8 @@
 
 | name | type | default | description |
 | --- | --- | --- | --- |
-| `sass` | Object | dart-sass | A reference to an alternate Sass compiler to use (must expose `types`). See [api-modes.md](api-modes.md) |
-| `legacyAPI` | Boolean | `false` | truthy to target the legacy `sass.render` API |
+| `sass` | Object | dart-sass | A reference to an alternate Sass compiler to use (must expose modern type constructors, e.g. `SassString`). See [api-modes.md](api-modes.md) |
+| ~~`legacyAPI`~~ | — | — | **Removed in 8.0.0.** Supplying this option (even `false`) throws with migration guidance; use [sass-asset-functions@7](https://www.npmjs.com/package/@localnerve/sass-asset-functions/v/7.24.1) if you need the legacy `sass.render` API |
 | `async` | Boolean | `false` | truthy to target `sass.compileAsync`. **Required** if `asset_cache_buster` or `asset_host` is asynchronous |
 | `images_path` | String | `'public/images'` | Build-time file path to images |
 | `fonts_path` | String | `'public/fonts'` | Build-time file path to fonts |
