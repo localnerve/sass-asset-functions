@@ -10,8 +10,7 @@ A Sass compiler plugin that exposes asset-management functions to Sass via the `
 
 - Package: `@localnerve/sass-asset-functions`
 - ESM-first (`"type": "module"`), with a Babel-transpiled CJS build under `cjs/`.
-- Node >= 20. Depends on `sass`, `immutable`, `mime-types`, `@localnerve/image-size`.
-- Package tests require Node >= 22 for the development dependency `tar`.
+- Node >= 22 (minimum engine). Depends on `sass` (>= 2.x), `immutable`, `mime-types`, `@localnerve/image-size`.
 
 ## Commands
 
@@ -33,7 +32,6 @@ cjs/                Babel output (index.cjs + lib/*.cjs). DO NOT EDIT BY HAND.
 lib/
   processor.js      Core logic: path resolution, URL pipeline, all function bodies
   types.js          JS value -> Sass type conversion (used by lookup / modern APIs)
-  legacyAPI.js      Adapter for sass.render (legacy API)
   modernAPISync.js  Adapter for sass.compile (modern sync API)
   modernAPIAsync.js Adapter for sass.compileAsync (modern async API)
 __tests__/
@@ -50,15 +48,15 @@ examples/           Runnable per-example usage scripts; each prints compiled CSS
 
 ## Invariants an agent must know before editing
 
-1. **Every Sass function signature is registered in three adapters** (`legacyAPI.js`, `modernAPISync.js`, `modernAPIAsync.js`) and its body lives once in `lib/processor.js`. Any signature or behavior change must be applied consistently to all four files, plus the test fixtures.
+1. **Every Sass function signature is registered in two adapters** (`modernAPISync.js`, `modernAPIAsync.js`) and its body lives once in `lib/processor.js`. Any signature or behavior change must be applied consistently to all three files, plus the test fixtures.
 2. **Signature naming quirk — do not "fix" it:** `image-url` uses `$only_path` (underscore) but `font-url` is registered as `font-url($filename, $only-path: false)` (hyphen). Both forms are accepted by dart-sass; the fixtures and README document both. Changing one without the other breaks callers.
 3. **URL pipeline order in `processor.asset_url`:** build http path → strip/remember fragment → run `asset_cache_buster` (if set) → run `asset_host` (if set) → re-append fragment. Cache buster gets `(http_path, real_path)`; asset host only gets the (possibly rewritten) http path.
 4. **Cache buster return semantics:** returning a *string* sets it as the query string on the existing path; returning an *object* `{path, query}` replaces the path and optionally the query. Passing `done()` with no argument leaves the URL unmodified.
 5. **Path resolution:** `real_path` = `path.resolve(<images_path|fonts_path>, filename)` (query/fragment stripped); `http_path` = `path.join(<http_images_path|http_fonts_path>, filename)` with backslashes normalized to `/`. Only `image-width`, `image-height`, and `inline-image` touch the filesystem; the URL functions do not require files to exist.
-6. **Sync vs async:** the sync/legacy adapters call `done(...)` callbacks synchronously. If a user-supplied `asset_cache_buster` or `asset_host` is asynchronous, callers must set `async: true` (uses `compileAsync`). Forgetting this produces broken output rather than an error.
+6. **Sync vs async:** the modern-sync adapter calls `done(...)` callbacks synchronously (the legacy JS API was dropped in 8.0.0; supplying the `legacyAPI` option throws and recommends @localnerve/sass-asset-functions@7, maintained on sass 1.x). If a user-supplied `asset_cache_buster` or `asset_host` is asynchronous, callers must set `async: true` (uses `compileAsync`). Forgetting this produces broken output rather than an error.
 7. **ESM source, CJS via Babel:** edit `index.js`/`lib/*.js`, then run `npm run transpile` to refresh `cjs/`. Never hand-edit `cjs/`. The package `exports` map serves `import` → `./index.js`, `require` → `./cjs/index.cjs`.
 8. **Errors:** processor functions throw (with `cause` for read failures) rather than calling back with errors; a non-function `asset_cache_buster`/`asset_host` throws `'... should be a function'`. Error cases are covered by `__tests__/err/`.
-9. **Sass language gotcha — no `$map['key']` index operator:** dart-sass has *no* bracket-index syntax for maps; it is an error in **all** positions (selectors, declarations, interpolation). When writing fixtures or examples that read values from a map produced by `lookup()`, use `map-get($m, 'key')` (or modern `map.get()`). Verified against sass 1.107.x with maps independent of this library. Also: `@debug EXPR` prints the *source* of unevaluated expressions, which misleads when debugging — assign to a variable or serialize into CSS instead.
+9. **Sass language gotcha — no `$map['key']` index operator:** dart-sass has *no* bracket-index syntax for maps; it is an error in **all** positions (selectors, declarations, interpolation). When writing fixtures or examples that read values from a map produced by `lookup()`, use `map.get($m, 'key')`. The global built-in `map-get($m, 'key')` still works on sass 2.x but is deprecated (removal slated for dart-sass 3.0). Verified against sass 1.107.x with maps independent of this library. Also: `@debug EXPR` prints the *source* of unevaluated expressions, which misleads when debugging — assign to a variable or serialize into CSS instead.
 10. **Docs ship in the published package:** `.npmignore` is a blacklist, so `AGENTS.md`, `docs/`, and `examples/` are intentionally included in the tarball (consumer-side agents read them from `node_modules`). `__test-package__/index.js` (`verifyShippedDocs`) asserts they are present after `npm pack`. If you switch to a `files` allowlist, keep them listed.
 
 ## Adding or changing a Sass function (recipe)
@@ -81,7 +79,7 @@ examples/           Runnable per-example usage scripts; each prints compiled CSS
 For full documentation, start at [docs/index.md](docs/index.md):
 
 - [docs/installation.md](docs/installation.md) — install + ESM/CJS wiring
-- [docs/api-modes.md](docs/api-modes.md) — legacy vs modern sync/async APIs
+- [docs/api-modes.md](docs/api-modes.md) — modern sync/async API modes (legacy JS API removed in 8.0.0)
 - [docs/functions.md](docs/functions.md) — all Sass functions, signatures, return types
 - [docs/options.md](docs/options.md) — full options reference
 - [docs/asset-cache-buster.md](docs/asset-cache-buster.md) — cache busting contracts + example

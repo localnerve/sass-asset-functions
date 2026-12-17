@@ -1,10 +1,10 @@
 const { default: saf } = require('package');
 const {
-  testInlineLegacy,
+  testLegacyOptionThrows,
   testInlineModernSync,
   testInlineModernAsync
 } = require('./functions');
 
-testInlineLegacy(saf);
+testLegacyOptionThrows(saf);
 testInlineModernSync(saf);
 testInlineModernAsync(saf);

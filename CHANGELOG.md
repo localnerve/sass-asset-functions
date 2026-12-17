@@ -1,5 +1,11 @@
 # Sass Asset Functions Change Log
 
+# 8.0.0
+  * **Breaking:** requires sass@2.x (upgraded to 2.1.0); the legacy JS API (`sass.render`) is removed from dart-sass itself — see https://github.com/sass/dart-sass/releases/tag/2.0.0
+  * **Breaking:** dropped legacy API support entirely; supplying the `legacyAPI` option now throws, even when `false`. Use the modern sync or async API instead. Version 7.x is maintained for a period on sass@1.x — use @localnerve/sass-asset-functions@7 if you still need `sass.render`.
+  * **Breaking:** Node.js >= 22 minimum engine (was >= 20)
+  * docs, tests, and examples updated; ESM consumers must import sass as a namespace (`import * as sass from 'sass'`) — no default export in sass@2
+
 # 7.24.0
   * sass 1.109.0
 

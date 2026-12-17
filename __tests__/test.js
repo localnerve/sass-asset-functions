@@ -38,24 +38,6 @@ function assignBasicOpts (options) {
   };
 }
 
-function render (file, options = {}) {
-  const { sass = defaultSass, testdir = 'scss' } = options;
-
-  if (!sass.render) {
-    return Promise.resolve('skip');
-  }
-
-  return new Promise((resolve, reject) => {
-    return sass.render({
-      functions: assetFunctions(options),
-      file: `${thisDir}/${testdir}/${file}` // dart-sass will not find w/o jest testEnvironment 'node'
-    }, (err, result) => {
-      if (err) return reject(err);
-      resolve(result);
-    });
-  });
-}
-
 function compile (file, options = {}) {
   const { sass = defaultSass, testdir = 'scss' } = options;
 
@@ -122,9 +104,6 @@ async function equalsFileAsync (file, suite, options = {
 }) {
   let result;
   assignBasicOpts(options);
-  
-  result = await render(file, { ...options, legacyAPI: true });
-  options.checkResult(file, suite, result);
 
   result = await compile(file, options);
   options.checkResult(file, suite, result);
@@ -196,19 +175,15 @@ describe('basic', () => {
   }
 });
 
-describe('err:legacy', () => {
-  const input = makeErrorInput();
-  for (const file of input.errFiles) {
-    test(file, () => {
-      assert.rejects(() => {
-        const options = input.errOpts[file] || {};
-        assignBasicOpts(options);
-        options.legacyAPI = true;
-        options.testdir = 'err';
-        return render(file, options);
-      });
-    });
-  }
+describe('err:legacy-api-option', () => {
+  test('supplying the legacyAPI option throws with migration guidance', () => {
+    assert.throws(() => assetFunctions({ legacyAPI: true }), /sass-asset-functions@7/);
+    assert.throws(() => assetFunctions({ legacyAPI: false }), /sass-asset-functions@7/);
+
+    const options = {};
+    assignBasicOpts(options);
+    assert.doesNotThrow(() => assetFunctions(options));
+  });
 });
 
 describe('err:async', () => {

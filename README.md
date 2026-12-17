@@ -12,7 +12,7 @@ This module provides a set of Sass functions that help with asset management in 
 
 The standout capability is **build-time data driving CSS generation**: other build-time processes — above all image processing, but also HTML templating — hand structured records (image names, sizes, types, densities) to Sass via the `data` option and `lookup()`. A stylesheet loops over those records and emits matching CSS. In traditional web development these image↔CSS mappings are maintained by hand; here the images and their processing pipeline become the single source of truth, and the generated CSS/HTML changes automatically with them. See [docs/data-and-lookup.md](docs/data-and-lookup.md).
 
-_This is a sass compiler plugin that uses the [functions](https://sass-lang.com/documentation/js-api/interfaces/options/#functions) option of the sass javascript api. Supports modern and legacy sass javascript api: `render`, `compile`, and `compileAsync`_
+_This is a sass compiler plugin that uses the [functions](https://sass-lang.com/documentation/js-api/interfaces/options/#functions) option of the sass javascript api. Version 8 requires sass@2+ (Node.js 22+) and supports the modern sass javascript api: `compile` (sync, default) and `compileAsync`. The legacy `render` api was removed in sass@2 — supplying the old `legacyAPI` option now throws; see [docs/api-modes.md](docs/api-modes.md)._
 
 ## Origin/History
 
@@ -53,7 +53,7 @@ const result = sass.compile(scss_filename, {
 
 ```js
 // module usage
-import sass from 'sass';
+import * as sass from 'sass';
 import assetFunctions from '@localnerve/sass-asset-functions';
 
 const result = sass.compile(scss_filename, {
@@ -74,8 +74,8 @@ All options are optional — see [docs/options.md](docs/options.md) for the full
 
 | name | type | description |
 | --- | --- | --- |
-| `sass` | Object | A reference to an alternate Sass compiler to use other than dart-sass (must expose `types`). Defaults to `undefined` and a dart-sass reference is used |
-| `legacyAPI` | Boolean | truthy to use the legacy sass API via the sass `render` function. Defaults to `false` |
+| `sass` | Object | A reference to an alternate Sass compiler to use other than dart-sass (must expose modern type constructors like `SassString`). Defaults to `undefined` and a dart-sass reference is used |
+| ~~`legacyAPI`~~ | — | **Removed in 8.0.0.** Supplying this option throws with migration guidance; use [sass-asset-functions@7](https://www.npmjs.com/package/@localnerve/sass-asset-functions/v/7.24.1) if you need the legacy `render` api (maintained against sass 1.x for a period) |
 | `async` | Boolean | truthy to use modern sass API via the `compileAsync` function. Required if supplied `asset_cache_buster` or `asset_host` function options are asynchronous. Defaults to `false` |
 | `images_path` | String | The build-time file path to images. Defaults to `public/images` |
 | `fonts_path` | String | The build-time file path to fonts. Defaults to `public/fonts` |
@@ -96,7 +96,7 @@ All options are optional — see [docs/options.md](docs/options.md) for the full
 Extended documentation lives in [`docs/`](docs/index.md):
 
 - [Installation](docs/installation.md) — install + ESM/CJS wiring
-- [API modes](docs/api-modes.md) — legacy vs modern sync/async APIs; when `async: true` is required
+- [API modes](docs/api-modes.md) — sync vs async APIs, and the removed legacy api; when `async: true` is required
 - [Functions](docs/functions.md) — all Sass functions, signatures, return types
 - [Options](docs/options.md) — full options reference + URL pipeline order
 - [Asset cache buster](docs/asset-cache-buster.md) — cache busting contracts + example

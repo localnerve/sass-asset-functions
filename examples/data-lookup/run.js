@@ -36,15 +36,19 @@ const source = String.raw`
 // 1) One rule per processed image — dimensions come from the manifest,
 //    never hand-entered. Note numbers arrive unitless, so append px.
 //
-// Gotcha: read map values with map-get() — Sass has no $map['key'] index
+// Gotcha: read map values with map.get() — Sass has no $map['key'] index
 // operator (it is a parse/evaluation error in all positions on current
-// dart-sass). map.get() is the modern, non-deprecated spelling.
+// dart-sass). The global map-get() is deprecated as of sass 2.x.
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:string';
+
 @each $img in lookup('images') {
-  $name: map-get($img, 'name');
+  $name: map.get($img, 'name');
   .hero-#{$name} {
-    background-image: image-url(map-get($img, 'name'));
-    width: map-get($img, 'width') * 1px;
-    min-height: map-get($img, 'height') * 1px;
+    background-image: image-url(map.get($img, 'name'));
+    width: map.get($img, 'width') * 1px;
+    min-height: map.get($img, 'height') * 1px;
   }
 }
 
@@ -52,7 +56,11 @@ const source = String.raw`
 //    hand it to your HTML template as an attribute value.
 $hero-sources: ();
 @each $img in lookup('images') {
-  $hero-sources: append($hero-sources, unquote(image-url(map-get($img, 'name'), true) + ' ' + map-get($img, 'density') + 'x'), comma);
+  $hero-sources: list.append(
+    $hero-sources,
+    string.unquote(image-url(map.get($img, 'name'), true) + ' ' + map.get($img, 'density') + 'x'),
+    $separator: comma
+  );
 }
 .generated-srcset {
   content: '#{$hero-sources}';
