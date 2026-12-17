@@ -1,5 +1,8 @@
 # Sass Asset Functions Change Log
 
+# 8.0.3
+  * repo banner image switched to webp (docs/images/sass-asset-functions.webp); contents updated, old jpg removed
+
 # 8.0.2
   * fix so banner image not on disk in published package
 
