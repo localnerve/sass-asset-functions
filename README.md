@@ -6,6 +6,9 @@
 [![npm version](https://badge.fury.io/js/%40localnerve%2Fsass-asset-functions.svg)](https://badge.fury.io/js/%40localnerve%2Fsass-asset-functions)
 [![Coverage Status](https://coveralls.io/repos/github/localnerve/sass-asset-functions/badge.svg?branch=master)](https://coveralls.io/github/localnerve/sass-asset-functions?branch=master)
 
+<!-- Absolute blob URL with ?raw=true so the banner renders outside GitHub too (npmjs.com, registry README viewers); relative paths only resolve on github.com. -->
+<img src="https://github.com/localnerve/sass-asset-functions/blob/master/docs/images/sass-asset-functions.jpg?raw=true" alt="sass asset functions">
+
 ## Overview
 
 This module provides a set of Sass functions that help with asset management in web projects, similar to what Compass provided. You can use functions like `image-url()` instead of plain `url()` and the module will automatically resolve paths correctly based on your build configuration. Further, you can expose arbitrary built-time metadata (typically from image processors) for use in sass to generate image references, dimensions, types, breakpoints, etc.
