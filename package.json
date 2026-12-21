@@ -1,6 +1,6 @@
 {
   "name": "@localnerve/sass-asset-functions",
-  "version": "8.0.3",
+  "version": "8.1.0",
   "description": "compass-style asset functions for dart-sass or other sass compilers",
   "main": "index.js",
   "exports": {
@@ -54,7 +54,7 @@
     "@localnerve/image-size": "^2.1.6",
     "immutable": "^5.2.1",
     "mime-types": "^3.0.2",
-    "sass": "^2.1.0"
+    "sass": "^2.2.0"
   },
   "devDependencies": {
     "@babel/cli": "^8.1.8",
@@ -62,12 +62,12 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "eslint-plugin-n": "^18.6.0",
-    "glob": "^15.0.5",
-    "globals": "^17.15.0",
-    "tar": "^8.1.9"
+    "glob": "^15.0.9",
+    "globals": "^17.15.1",
+    "tar": "^8.1.12"
   },
   "overrides": {
-    "minimatch": "^11.0.13"
+    "minimatch": "^11.0.21"
   },
   "funding": [
     {
