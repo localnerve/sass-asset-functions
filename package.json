@@ -1,6 +1,6 @@
 {
   "name": "@localnerve/sass-asset-functions",
-  "version": "8.1.0",
+  "version": "8.2.0",
   "description": "compass-style asset functions for dart-sass or other sass compilers",
   "main": "index.js",
   "exports": {
@@ -54,7 +54,7 @@
     "@localnerve/image-size": "^2.1.6",
     "immutable": "^5.2.1",
     "mime-types": "^3.0.2",
-    "sass": "^2.2.0"
+    "sass": "^2.3.0"
   },
   "devDependencies": {
     "@babel/cli": "^8.1.8",
