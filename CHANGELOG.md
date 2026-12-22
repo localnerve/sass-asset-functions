@@ -1,5 +1,8 @@
 # Sass Asset Functions Change Log
 
+# 8.2.0
+  * sass 2.3.0
+
 # 8.1.0
   * sass 2.2.0
 
